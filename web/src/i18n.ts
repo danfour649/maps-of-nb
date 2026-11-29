@@ -208,6 +208,10 @@ const STR: Record<string, [en: string, fr: string]> = {
     'Imagery: GeoNB orthophotos (latest contribution 13,000 km² at 0.15 m, flown 2025). Esri layer via Esri World Imagery. Protected areas, Crown land and ecological regions: NB Department of Natural Resources. Not affiliated with the Government of New Brunswick.',
     'Imagerie : orthophotos GeoNB (dernier apport de 13 000 km² à 0,15 m, vol de 2025). Couche Esri : Esri World Imagery. Zones protégées, terres de la Couronne et régions écologiques : ministère des Ressources naturelles du N.-B. Site non affilié au gouvernement du Nouveau-Brunswick.',
   ],
+  'footer.game': [
+    'This data also powers a game: <a href="https://www.mvtfredericton.ca/" target="_blank" rel="noreferrer">MVT Fredericton</a> — play Fredericton in your browser.',
+    'Ces données alimentent aussi un jeu : <a href="https://www.mvtfredericton.ca/" target="_blank" rel="noreferrer">MVT Fredericton</a> — jouez à Fredericton dans votre navigateur.',
+  ],
   'coords.label': ['Cursor position', 'Position du curseur'],
 };
 
