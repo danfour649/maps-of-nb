@@ -26,9 +26,16 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 
 const ARCGIS = 'https://geonb.snb.ca/arcgis/rest/services';
-const exportTile = (service: string, transparent: boolean) =>
+// GeoNB caches these services in NB Stereographic (EPSG:2953), so every
+// Web Mercator tile is rendered on request through MapServer/export (no
+// cache headers: max-age=0). The orthophoto basemap goes as JPEG: it is
+// opaque, and png32 cost ~100 KB a tile against ~17 KB (48 downtown z16
+// tiles: 4.98 MB → 0.82 MB; GeoNB's median per tile 0.38 s → 0.17 s).
+// The topo and grey basemaps stay png32 (JPEG smears their labels and
+// linework), as do transparent overlays.
+const exportTile = (service: string, transparent: boolean, format: 'png32' | 'jpg' = 'png32') =>
   `${ARCGIS}/${service}/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857` +
-  `&size=256,256&format=png32&transparent=${transparent}&dpi=96&f=image`;
+  `&size=256,256&format=${format}&transparent=${transparent}&dpi=96&f=image`;
 
 const VIEWS: Record<string, { center: [number, number]; zoom: number }> = {
   downtown: { center: [-66.6431, 45.9636], zoom: 15.5 },
@@ -58,7 +65,7 @@ const style: maplibregl.StyleSpecification = {
   sources: {
     'geonb-imagery': {
       type: 'raster', tileSize: 256, maxzoom: 18,
-      tiles: [exportTile('GeoNB_Basemap_Imagery', false)],
+      tiles: [exportTile('GeoNB_Basemap_Imagery', false, 'jpg')],
       attribution: 'Imagery © GeoNB / Service New Brunswick',
     },
     'geonb-topo': {
