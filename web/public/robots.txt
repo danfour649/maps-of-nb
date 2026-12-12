@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maps-of-nb.vercel.app/sitemap.xml
