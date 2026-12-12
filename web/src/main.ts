@@ -107,10 +107,10 @@ const style: maplibregl.StyleSpecification = {
     'gm-roads': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
   },
   layers: [
-    { id: 'geonb-imagery', type: 'raster', source: 'geonb-imagery', layout: { visibility: 'none' } },
+    { id: 'geonb-imagery', type: 'raster', source: 'geonb-imagery', layout: { visibility: 'visible' } },
     { id: 'geonb-topo', type: 'raster', source: 'geonb-topo', layout: { visibility: 'none' } },
     { id: 'geonb-grey', type: 'raster', source: 'geonb-grey', layout: { visibility: 'none' } },
-    { id: 'esri-imagery', type: 'raster', source: 'esri-imagery', layout: { visibility: 'visible' } },
+    { id: 'esri-imagery', type: 'raster', source: 'esri-imagery', layout: { visibility: 'none' } },
     {
       id: 'geonb-imagery-year', type: 'raster', source: 'geonb-imagery-year',
       layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.55 },
@@ -296,7 +296,7 @@ map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAc
 // (Leaving game-mesh mode used to force GeoNB imagery on regardless of the
 // selected basemap, and left the year overlay off while its box stayed ticked.)
 const BASE_LAYER: Record<BaseKey, string> = { esri: 'esri-imagery', geonb: 'geonb-imagery', topo: 'geonb-topo', grey: 'geonb-grey' };
-let currentBase: BaseKey = 'esri';
+let currentBase: BaseKey = 'geonb';
 let yearOn = false;
 function syncBasemap() {
   for (const [key, id] of Object.entries(BASE_LAYER))
