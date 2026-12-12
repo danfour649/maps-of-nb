@@ -14,11 +14,13 @@ export type ViewState = {
   /** Imagery-year and LiDAR-terrain picks ('' = none); validated by the catalogue. */
   imagery: string; terrain: string;
 };
-/** What a bare link opens with: Esri imagery and Archie's survey control
+/** What a bare link opens with: GeoNB imagery and Archie's survey control
  *  monuments on (Daniel's ruling, 2026-11-14 — the map starts on the survey
- *  system, province framed; see main.ts PROVINCE_FRAME). A link that carries
+ *  system, province framed; see main.ts PROVINCE_FRAME. Default flipped back
+ *  from Esri to GeoNB 2026-12-12, once the GeoNB imagery basemap went JPEG
+ *  in #33 — see main.ts exportTile). A link that carries
  *  an explicit layers= — even layers=none — is respected as written. */
-export const DEFAULT_STATE: ViewState = { base: 'esri', layers: ['survey'], pnaClasses: ['I', 'II'], imagery: '', terrain: '' };
+export const DEFAULT_STATE: ViewState = { base: 'geonb', layers: ['survey'], pnaClasses: ['I', 'II'], imagery: '', terrain: '' };
 
 export function parseState(search: string): ViewState {
   const p = new URLSearchParams(search);
