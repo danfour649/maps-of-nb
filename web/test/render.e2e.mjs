@@ -199,7 +199,7 @@ try {
 
   // ---------- land & nature layers, search, popup ----------
   await page.click('#gm-btn'); // leave game mesh
-  const baseBack = await page.evaluate(() => window.__map.getLayoutProperty('esri-imagery', 'visibility'));
+  const baseBack = await page.evaluate(() => window.__map.getLayoutProperty('geonb-imagery', 'visibility'));
   if (baseBack !== 'visible') fail('leaving game mesh did not restore the selected basemap');
   else console.log('ok: selected basemap restored after game mesh');
 
